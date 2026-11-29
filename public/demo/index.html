@@ -193,5 +193,6 @@ const refFinance=financeV4;financeV4=function(){let s=sums();let inv=invoices();
 
 root.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b||!b.dataset.act.startsWith('v6:track:'))return;e.preventDefault();e.stopImmediatePropagation();let id=b.dataset.act.slice(9);if(orders().some(o=>o.id===id)){extSelected=id;setmsg('');render()}},true);
 root.addEventListener('change',e=>{let el=e.target.closest('[data-fleet-field]');if(!el||!isStaff())return;let id=el.dataset.vehicleId,field=el.dataset.fleetField;if(field==='service'&&el.value==='custom'){extModal='schedule:'+id;error=false;render();return}transact(()=>setFleetField(id,field,el.value));render()});
+const phase1DemoRender=render;render=function(){phase1DemoRender();if(!role){const form=root.querySelector('#login');if(form&&!root.querySelector('#liveLoginLink')){const link=document.createElement('a');link.id='liveLoginLink';link.href='/live/index.html';link.textContent='Sign in with real Supabase account →';link.style.cssText='display:block;margin:14px 0;text-align:center;color:#0866f5;font-weight:600';form.insertAdjacentElement('afterend',link)}}};
 window.swahivoDiagnostics=()=>clone(db);check();render();})();
 </script></body></html>
